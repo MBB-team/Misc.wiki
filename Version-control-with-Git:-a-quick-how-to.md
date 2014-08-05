@@ -1,4 +1,6 @@
 # Content:
+1. Install and open a git session
+
 1. Start a project
 
 1. Record file changes
@@ -9,12 +11,28 @@
 
 ***
 
+# Install and open a git session
+
+## Windows
+
+### Using a simple git
+* Install [git](http://git-scm.com/download/win).
+* Open the file explorer and go to the working directory. Right click somewhere in background of the explorer window and click `git bash`.
+
+### Using the Github GUI
+* Install [Github for windows](https://windows.github.com/)
+* Open the Github app, click on the small gear on the top right and click `open git shell`
+
+## Linux
+* Open a terminal
+* Install git: `apt-get install git`
+* That's all
+
 # Start a project
 
 ## Get a local copy of a Github repository
 
 * On the project's page, on the bottom right, copy the 'clone URL'. If you are at the ICM, choose 'https' beforehand. You should get somtehing like `https://github.com/MBB-team/project-name.git`
-* Open your explorer, go the directory where you want to put the project folder, and right-click: `Git bash`. On unix, open a terminal and navigate to the parent directory using `cd`.
 * In the command window, type:
 ```
 git clone https://github.com/MBB-team/project-name.git
@@ -33,10 +51,6 @@ The typical workflow is:
 
 
 A good practice is to commit changes that are minimal and independent: prefer a lot of small meaningful commits ('typo corrections', 'cleaning file', 'that process now relies on this and that functions') to a big one collapsing all recent changes (eg. 'all changes made since two weeks ago'). Then you can revert a specific commit (eg. a functionnal change) without loosing other independant modifications (eg. typos)
-
-## Open a git session
-
-*  Open your explorer, go the project directory, and right-click: `Git bash`. On unix, open a terminal and navigate to the projects directory using `cd`.
 
 ## Track files
 
