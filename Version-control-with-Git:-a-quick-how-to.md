@@ -93,6 +93,7 @@ The `stash` command discard (and save) all changes untracked since the last comm
 ```
 git push
 ```
+To avoid warnings, use the non-ambiguous syntax `git push origin master`
 You can check on the website if it worked!
 
 
