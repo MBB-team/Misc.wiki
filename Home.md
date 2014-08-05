@@ -6,4 +6,4 @@ Welcome to the Misc wiki!
 
 ### Geeky stuff
 
-[How to use git](Version-control-with-Git:-a-quick-how-to)
+[How to use git](https://github.com/MBB-team/Misc/wiki/Version-control-with-Git:-a-quick-how-to)
