@@ -73,6 +73,14 @@ You can use jocker (*) to select multiple files.
 ```
 git commit -m 'a meaningful label'
 ```
+> **Tip: Adding modifications to the last commit**
+
+> Did you forget a file in your last commit and does not want to make a new lousy commit just to add it? You can append some modifications (after using git add) to the last commit (and only the last one) like this:
+```
+git commit --amend
+```
+Modify the message, then quit the editor (ctrl+c, then type :quit + enter) and you're good.
+**However**, do not do this if you have already pushed on Github !!
 
 # Collaborate with github
 
