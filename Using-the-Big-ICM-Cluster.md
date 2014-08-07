@@ -24,7 +24,7 @@ Here are two scenarios of why you might want to use parfor.
 
 1 **Data analysis:** You want to analyse the data of an fMRI study. Your code already uses a parfor loop over the 20 subjects. Instead of doing the analysis sequentially you want to do them simultaneously using the ICM. It is not a problem since they are independent. 
 
-**Initial code**
+_Initial code_
 
 ```matlab
 %data is a big matrix with the subjects in column
@@ -40,7 +40,7 @@ there are several problems in the code
 
 * The output variable Res is also sliced but not correctly used, again the indexing should be at the first level.
 
-**Parfor code**
+_Parfor code_
 ```matlab
 %data is a big matrix with the subjects in column
 data2=data'; %data2 is correctly sliced
@@ -50,9 +50,10 @@ parfor sub=1:20
 end
 ```
 
-2** MCMC simulations**: you want to make plenty of simulations with different values of parameters. All your simulations are independent.
+2 **MCMC simulations**: you want to make plenty of simulations with different values of parameters. All your simulations are independent.
 
-**Initial code**
+_Initial code_
+
 ```matlab
 par1range=1:10;
 par2range=1:100;
@@ -64,7 +65,7 @@ end
 ```
 Here the trick is that you can't put a "parfor" inside a "for" or a "parfor", if you want to parallelize as much as possible you need to change the structure of your code:
 
-**Parfor code**
+_Parfor code_
 ```matlab
 par1range=1:10;
 par2range=1:100;
@@ -95,7 +96,7 @@ Once you have open your parpool session, you can run your (parfor) scripts. Most
 You can add files individually `addAttachedFiles(gcp, {'myfun1.m','myfun2.m'...})`
 or add an entire folder `addAttachedFiles(gcp,'C\...\VBA-toolbox')`, however be carefull not to add heavy files (with lots of data inside...) this will be slow or even result in an error.
 
-##  batch
+##  Batch mode
 This is probably the best practice when using a cluster with many users. You basically create a job by specifying a script to run (parallelized or not), the profile and the number of workers you want to use. 
 As soon as the workers are free to execute your job, it will run. The great thing about jobs is that you can continue using your matlab session in the meantime.
 ```matlab
