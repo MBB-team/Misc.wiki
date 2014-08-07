@@ -12,6 +12,8 @@ then click on validate, every thing should turn green. Note that this profile ha
 In this menu you can also configurate your default options: when you use a parallel function such as batch or parpool which profile will be used by default (it can either be your local computer or the ICM-cluster). 
 It may also be a good idea to change the default range of workers that can be used with your profile (for the ICM cluster it may be [1 inf], replace inf by a finite, reasonable number, 50 for instance). 
 
+***
+
 # Basics on how to use the parallel toolbox
 
 There are several way you can send work to the cluster, we will focus on two of them  the interactive session and the batch/job. These two modes both can be used with the parfor loop. We start by recalling how it works and then describe how to use the interactive mode and the batch mode.
@@ -20,7 +22,7 @@ Using parfor is a way to parallelize your computation. Basically, it operates in
 Since the computation are done simultaneously and independently, your code should be adpated to it.
 Here are two scenarios of why you might want to use parfor. 
 
-1. Data analysis: You want to analyse the data of an fMRI study. Your code already uses a parfor loop over the 20 subjects. Instead of doing the analysis sequentially you want to do them simultaneously using the ICM. It is not a problem since they are independent. 
+1 **Data analysis:** You want to analyse the data of an fMRI study. Your code already uses a parfor loop over the 20 subjects. Instead of doing the analysis sequentially you want to do them simultaneously using the ICM. It is not a problem since they are independent. 
 
 **Initial code**
 
@@ -48,7 +50,7 @@ parfor sub=1:20
 end
 ```
 
-2. MCMC simulations: you want to make plenty of simulations with different values of parameters. All your simulations are independent.
+2** MCMC simulations**: you want to make plenty of simulations with different values of parameters. All your simulations are independent.
 
 **Initial code**
 ```matlab
@@ -81,7 +83,8 @@ end
 ```
 
 
-## Interactive session: parpool (equivalent to te matlabpool in the R2013)
+## Interactive session: parpool 
+_(equivalent to matlabpool in R2013)_
 An easy way to launch a script with a parfor loop inside is to open an interactive session with the ` parpool ` command.
 You need to specify the profile and the number of workers you want to use, e.g.: ` parpool( 'MJSProfile1',20)` You can give a name to this session, by default it is "gcp".
 
@@ -99,7 +102,7 @@ job = batch('myscript','Profile','MJSProfile1','Pool',20,'AttachedFiles',{'myfun
 wait(job);%wait until job is finished
 load(job); % load the workspace once the job is finished into your workspace
 ```
-You can also use the aprcluster function:
+You can also use the parcluster function:
 ```matlab
 c=parcluster('MJSProfile1'); % if no input, uses the default profile
 job = batch(c,'myscript','Pool',20,'AttachedFiles',{'myfun1.m','myfun2.m'});
@@ -108,6 +111,8 @@ load(job); % load the workspace once the job is finished into your workspace
 ```
 NB: Once you've ran `wait(job)`, you won't be able to use your matlab session until the job is done.
 
-You can also use the batch mode with a function, then use `fetchoutput(job)` to create a cell array with the results.
+You can also use the batch mode with a function,
+`j = batch(myfun1,N,{x1, ..., xn})` where N is the number of output arguments and x1,...,xn are the n inputs; then use 
+`r=fetchoutput(job)` to create a cell array (of size N) with the outputs.
 
 Once you have imported the results into your session you can delete the job `delete(job)`.
