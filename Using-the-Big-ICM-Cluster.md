@@ -85,6 +85,7 @@ end
 
 ## Interactive session: parpool 
 _(equivalent to matlabpool in R2013)_
+
 An easy way to launch a script with a parfor loop inside is to open an interactive session with the ` parpool ` command.
 You need to specify the profile and the number of workers you want to use, e.g.: ` parpool( 'MJSProfile1',20)` You can give a name to this session, by default it is "gcp".
 
