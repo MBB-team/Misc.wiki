@@ -7,7 +7,10 @@ Once you have the parallel toolbox installed on your PC, you anly have to declar
 1. Open matlab. On your "Home" tab click on "Parallel"  (bottom second to the right)
 2. Click on manage Profile, you should at least see "local" (this is the 8 processors of your computer) in the left column "Cluster Profile"
 3. Click on "Add" (top left). It creates a profile, you just have to edit the first to cases : write "cluster-icm" 
-then click on validate, every thing should turn green.
+then click on validate, every thing should turn green. Note that this profile has a name (that you can change, by default it will probably be MJSProfile1), this will be usefull to launch your jobs or to open interactive session.
+
+In this menu you can also configurate your default options: when you use a parallel function such as batch or parpool which profile will be used by default (it can either be your local computer or the ICM-cluster). 
+It may also be a good idea to change the default range of workers that can be used with your profile (for the ICM cluster it may be [1 inf], replace inf by a finite, reasonable number, 50 for instance). 
 
 # Basics on how to use the parallel toolbox
 
@@ -78,8 +81,33 @@ end
 ```
 
 
-## Interactive session: parpool 
+## Interactive session: parpool (equivalent to te matlabpool in the R2013)
+An easy way to launch a script with a parfor loop inside is to open an interactive session with the ` parpool ` command.
+You need to specify the profile and the number of workers you want to use, e.g.: ` parpool( 'MJSProfile1',20)` You can give a name to this session, by default it is "gcp".
 
-to be continued...
+When you're done with the interactive session you can close it with ` delete(gcp)`. If your session is inactive for more than 30 minutes, it will be closed automatically (which is a good thing).
+
+Once you have open your parpool session, you can run your (parfor) scripts. Most probably it won't work the fist time, because the workers won't have access to the relevant function files(for some reason this was more efficient in the 2013 version). 
+You can add files individually `addAttachedFiles(gcp, {'myfun1.m','myfun2.m'...})`
+or add an entire folder `addAttachedFiles(gcp,'C\...\VBA-toolbox')`, however be carefull not to add heavy files (with lots of data inside...) this will be slow or even result in an error.
 
 ##  batch
+This is probably the best practice when using a cluster with many users. You basically create a job by specifying a script to run (parallelized or not), the profile and the number of workers you want to use. 
+As soon as the workers are free to execute your job, it will run. The great thing about jobs is that you can continue using your matlab session in the meantime.
+```matlab
+job = batch('myscript','Profile','MJSProfile1','Pool',20,'AttachedFiles',{'myfun1.m','myfun2.m'});
+wait(job);%wait until job is finished
+load(job); % load the workspace once the job is finished into your workspace
+```
+You can also use the aprcluster function:
+```matlab
+c=parcluster('MJSProfile1'); % if no input, uses the default profile
+job = batch(c,'myscript','Pool',20,'AttachedFiles',{'myfun1.m','myfun2.m'});
+wait(job);%wait until job is finished
+load(job); % load the workspace once the job is finished into your workspace
+```
+NB: Once you've ran `wait(job)`, you won't be able to use your matlab session until the job is done.
+
+You can also use the batch mode with a function, then use `fetchoutput(job)` to create a cell array with the results.
+
+Once you have imported the results into your session you can delete the job `delete(job)`.
