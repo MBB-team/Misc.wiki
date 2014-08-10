@@ -7,3 +7,4 @@ Welcome to the Misc wiki!
 ### Geeky stuff
 
 [How to use git](https://github.com/MBB-team/Misc/wiki/Version-control-with-Git:-a-quick-how-to)
+[Using the Big ICM Cluster](https://github.com/MBB-team/Misc/wiki/Using-the-Big-ICM-Cluster)
