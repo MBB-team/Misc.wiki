@@ -1,5 +1,8 @@
 Welcome to the Misc wiki!
 
+### Contribute to the wiki
+[How to add a new entry](https://github.com/MBB-team/Misc/wiki/How-to-contribute-to-the-wiki)
+
 ### Statistics and co.
 
 [Orthogonalization and projection in the null space](Orthogonalization-and-projection-in-the-null-space)
