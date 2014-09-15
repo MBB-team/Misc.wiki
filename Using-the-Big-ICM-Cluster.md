@@ -6,11 +6,22 @@ Once you have the parallel toolbox installed on your PC, you anly have to declar
 # Creating the Cluster Profile
 1. Open matlab. On your "Home" tab click on "Parallel"  (bottom second to the right)
 2. Click on manage Profile, you should at least see "local" (this is the 8 processors of your computer) in the left column "Cluster Profile"
-3. Click on "Add" (top left). It creates a profile, you just have to edit the first to cases : write "cluster-icm" 
-then click on validate, every thing should turn green. Note that this profile has a name (that you can change, by default it will probably be MJSProfile1), this will be usefull to launch your jobs or to open interactive session.
+3. Click on "Add" (top left). It creates a profile, you just have to edit the first two cases : give a name to this cluster (for instance "Calcul-icm")  in the Description then "calcul1-icm" in the Hostname case.
+then click on validate, everything should turn green. Note that this profile has a name (by default it will probably be MJSProfile1), this will be usefull to launch your jobs or to open interactive session.
 
 In this menu you can also configurate your default options: when you use a parallel function such as batch or parpool which profile will be used by default (it can either be your local computer or the ICM-cluster). 
 It may also be a good idea to change the default range of workers that can be used with your profile (for the ICM cluster it may be [1 inf], replace inf by a finite, reasonable number, 50 for instance). 
+
+***
+
+# Be gentle when using common ressources !
+
+The cluster is used by different team, and importantly not with the parallel toolbox only. For the other uses of the cluster the reservation/priorities are handled by slurm. Matlab with the parallel toolbox is not yet integrated in this, so if you launch a job it may slow down something that is currently running.
+
+To see if something is running on the workers we use (openmp1 and openmp2), you can look at the current activity and reservation using *putty*. 
+
+[Section under construction]
+
 
 ***
 
@@ -22,7 +33,7 @@ Using parfor is a way to parallelize your computation. Basically, it operates in
 Since the computation are done simultaneously and independently, your code should be adpated to it.
 Here are two scenarios of why you might want to use parfor. 
 
-1 **Data analysis:** You want to analyse the data of an fMRI study. Your code already uses a parfor loop over the 20 subjects. Instead of doing the analysis sequentially you want to do them simultaneously using the ICM. It is not a problem since they are independent. 
+1 **Data analysis:** You want to analyse the data of an behavioral/fMRI study (for standart fMRI analysis parallelized batches that do not require the parallel toolbox will be available soon). Your code already uses a parfor loop over the 20 subjects. Instead of doing the analysis sequentially you want to do them simultaneously using the ICM. It is not a problem since they are independent. 
 
 _Initial code_
 
@@ -92,9 +103,9 @@ You need to specify the profile and the number of workers you want to use, e.g.:
 
 When you're done with the interactive session you can close it with ` delete(gcp)`. If your session is inactive for more than 30 minutes, it will be closed automatically (which is a good thing).
 
-Once you have open your parpool session, you can run your (parfor) scripts. Most probably it won't work the fist time, because the workers won't have access to the relevant function files(for some reason this was more efficient in the 2013 version). 
+Once you have open your parpool session, you can run your (parfor) scripts.It may not work the first time, because the workers don't have access to the relevant function files. 
 You can add files individually `addAttachedFiles(gcp, {'myfun1.m','myfun2.m'...})`
-or add an entire folder `addAttachedFiles(gcp,'C\...\VBA-toolbox')`, however be carefull not to add heavy files (with lots of data inside...) this will be slow or even result in an error.
+or add an entire folder `addAttachedFiles(gcp,'C\...\VBA-toolbox')`. However be carefull not to add heavy files (with lots of data inside...) this will be slow or even result in an error.
 
 ##  Batch mode
 This is probably the best practice when using a cluster with many users. You basically create a job by specifying a script to run (parallelized or not), the profile and the number of workers you want to use. 
