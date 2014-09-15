@@ -6,8 +6,9 @@ Once you have the parallel toolbox installed on your PC, you anly have to declar
 # Creating the Cluster Profile
 1. Open matlab. On your "Home" tab click on "Parallel"  (bottom second to the right)
 2. Click on manage Profile, you should at least see "local" (this is the 8 processors of your computer) in the left column "Cluster Profile"
-3. Click on "Add" (top left). It creates a profile, you just have to edit the first two cases : give a name to this cluster (for instance "Calcul-icm")  in the Description then "calcul1-icm" in the Hostname case.
-then click on validate, everything should turn green. Note that this profile has a name (by default it will probably be MJSProfile1), this will be usefull to launch your jobs or to open interactive session.
+3. Click on "Add" (top left), it creates a profile. You just have to edit the first two cases : give a name to this cluster (for instance "Calcul-icm")  in the Description and write "calcul1-icm" in the Hostname case.
+
+Click on validate, everything should turn green (if it doesn't contact Philippe Domineaux). Note that this profile has a name (by default it will probably be MJSProfile1), this will be usefull to launch your jobs or to open interactive session.
 
 In this menu you can also configurate your default options: when you use a parallel function such as batch or parpool which profile will be used by default (it can either be your local computer or the ICM-cluster). 
 It may also be a good idea to change the default range of workers that can be used with your profile (for the ICM cluster it may be [1 inf], replace inf by a finite, reasonable number, 50 for instance). 
