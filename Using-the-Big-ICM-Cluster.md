@@ -46,9 +46,9 @@ for sub=1:20
 end
 ```
 
-To be able to use the parallel toolbox you cannot just change the "for" into a "parfor" in this exampel
+To be able to use the parallel toolbox you cannot just change the "for" into a "parfor" in this example:
 there are several problems in the code
-* "data" is a sliced input variable (different slices of the matrix are sent to the different workers) the running index of the parfor loop should be the first dimension (sub should be on line and not on column).
+* "data" is a sliced input variable (different slices of the matrix are sent to the different workers) the running index of the parfor loop should be the first dimension (the subjects should be entered on line and not on column).
 
 * The output variable Res is also sliced but not correctly used, again the indexing should be at the first level.
 
