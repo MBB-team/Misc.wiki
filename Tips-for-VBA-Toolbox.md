@@ -39,7 +39,7 @@ options = setPriors(options,"phi",...
 This function lets you define priors mean and variance.
 
 * An exemple of how to get your posteriors
-[state,phi] = getStateparam(X,P,in,"evolution");
+[state,phi] = getStateParam(X,P,in,"evolution");
 alpha = P(8);
 phi.alpha
 
