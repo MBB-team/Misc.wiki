@@ -1,10 +1,10 @@
-* ** Autocorrelation plot**
+* **Autocorrelation plot**
 
 _What is it ?_
 
 It describes how much your data are auto-correlated.
 
-_What do you want ? _
+_What do you want ?_
 
 A beautiful center pick. (It is often more noisy)
 
@@ -16,7 +16,7 @@ Several picks in the center (your signal is probably not aligned on your inputs 
 
 A weird gaussian : sign of underfit (check your priors, they are probably too strong or there is a dynamic in your data your model is not taking into account).
 
-* ** Volterra Kernels**
+* **Volterra Kernels**
 
 _What is it ?_
 
