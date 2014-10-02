@@ -1,14 +1,14 @@
-* Autocorrelation plot
+* ** Autocorrelation plot**
 
-What is it ?
+_What is it ?_
 
 It describes how much your data are auto-correlated.
 
-What do you want ? 
+_What do you want ? _
 
 A beautiful center pick. (It is often more noisy)
 
-What should alarm you ?
+_What should alarm you ?_
 
 Several picks in the center (your signal is probably not aligned on your inputs defined by the model)
 
@@ -16,9 +16,9 @@ Several picks in the center (your signal is probably not aligned on your inputs 
 
 A weird gaussian : sign of underfit (check your priors, they are probably too strong or there is a dynamic in your data your model is not taking into account).
 
-* Volterra Kernels
+* ** Volterra Kernels**
 
-What is it ?
+_What is it ?_
 
 Typical reaction of the model to the input. 
 When you have lot of inputs, responses tend to overlap. Volterra Kernels allow you to un-overlap your responses and to obtain a typical response to your input.
