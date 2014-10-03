@@ -33,18 +33,21 @@ safepos : (positive), a bit above 0 at the begining (close to linear function wh
 (don't forget to transform back your posterior to get the real values of your parameters)
 
 * How to define parameters in an efficient way?
-options = setPriors(options,"phi",...
+options = setPriors(options, dim, "phi",...
                      "alpha",0,1,...
                      "beta",5,10);
 This function lets you define priors mean and variance for "theta", "phi" and "X0" parameters.
 And you get an options array filled with: 
   - options.priors.[mu | Sigma][Theta | Phi | X0] subfields
   - options.in[F | G] filled with [theta | phi | X0]Label
+And a dim array filled with
+  - dim.n_theta, dim_nphi & dim_n accordingly
 
-WARNING !!! : We used to define priors and to do something like
+WARNING !!! : 
+1/ We used to define priors and to do something like
 options.priors = priors
 latter in the script... Obviously, it will erase all your smart stuff!
-
+2/ Don't forget to define n_X to 0 if there is no theta / phi or X0 in your model
 * How to define inputs in an efficient way?
 [u, options] = setInput(options,...
                         my_n1_times_nTrial_maxtrix1, name1,...
