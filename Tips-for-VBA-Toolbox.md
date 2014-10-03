@@ -36,12 +36,28 @@ safepos : (positive), a bit above 0 at the begining (close to linear function wh
 options = setPriors(options,"phi",...
                      "alpha",0,1,...
                      "beta",5,10);
-This function lets you define priors mean and variance.
+This function lets you define priors mean and variance for "theta", "phi" and "X0" parameters.
+And you get an options array filled with: 
+  - options.priors.[mu | Sigma][Theta | Phi | X0] subfields
+  - options.in[F | G] filled with [theta | phi | X0]Label
 
-* An exemple of how to get your posteriors
-[state,phi] = getStateParam(X,P,in,"evolution");
-alpha = P(8);
-phi.alpha
+
+* How to define inputs in an efficient way?
+[u, options] = setInput(options,...
+                        my_n1_times_nTrial_maxtrix1, name1,...
+                        my_nk_times_nTrial_maxtrixk, namek)
+and you get:
+ - a concatenate u ((n1+...+nk) * nTrial matrix)
+ - an options array filled with options.in[FG].inputLabel.(each name) fields indexing the lines of u
+
+* How to get State / Param / Inputs in the evolution / observation functions without dirty number ? 
+In your observation / evolution functions, you can put something like
+[state,phi,input] = getStateParamInput(X,P,U,in);
+and get something like
+state.(my_hidden_state)=value_of_my_hidden_state
+phi.(my_free_parameter)=value_of_my_free_parameter
+phi.(my_experimental_condition)=value_of_my_experimental_condition
+
 
 
 *  Multisessions : 
