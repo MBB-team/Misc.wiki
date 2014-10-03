@@ -41,6 +41,9 @@ And you get an options array filled with:
   - options.priors.[mu | Sigma][Theta | Phi | X0] subfields
   - options.in[F | G] filled with [theta | phi | X0]Label
 
+WARNING !!! : We used to define priors and to do something like
+options.priors = priors
+latter in the script... Obviously, it will erase all your smart stuff!
 
 * How to define inputs in an efficient way?
 [u, options] = setInput(options,...
