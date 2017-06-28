@@ -27,8 +27,6 @@ If the different models have a common functionnal form, you can perform a bayesi
 You can use this function "fitglme" for GLM models from the statistical toolbox
 or this function "VBA_MFX" for non-linear models from the VBA toolbox.
 
-# family-level model comparison?
-
 # smoothing in the context of Random-Field Theory?
 * RFT assumes smoothness of the temporal or spatial field modeled, therefore it will 
 apply a less stringent correction than bonferroni for autocorrelated signals
